@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root{
+            --header-h: 72px;
+            --ink: #111;
+            --muted: #666;
+            --bg: #fff;
+            --maxw: 1200px;
+        }
+        *{box-sizing:border-box;}
+        body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);}
+        a{color:inherit;text-decoration:none;}
+        .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px;}
+
+        .site-header{
+            background:var(--bg);
+            border-bottom:1px solid rgba(0,0,0,.06);
+        }
+        .header-row{
+            height:var(--header-h);
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:24px;
+        }
+        .brand{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            min-width:160px;
+        }
+        .brand-mark{
+            width:22px;height:22px;display:inline-grid;place-items:center;
+            background:#b5131a;border-radius:4px;
+            color:#fff;font-weight:800;font-size:12px;line-height:1;
+        }
+        .brand-name{
+            font-weight:700;
+            letter-spacing:-0.02em;
+        }
+
+        .gnb{flex:1;display:flex;justify-content:center;}
+        .gnb ul{
+            list-style:none;
+            margin:0;
+            padding:0;
+            display:flex;
+            align-items:center;
+            gap:42px;
+        }
+        .gnb a{
+            font-weight:600;
+            font-size:14px;
+            padding:10px 2px;
+            position:relative;
+            white-space:nowrap;
+        }
+        .gnb a::after{
+            content:"";
+            position:absolute;
+            left:0;right:0;bottom:4px;
+            height:2px;
+            background:transparent;
+            transform:scaleX(0);
+            transition:transform .15s ease, background .15s ease;
+        }
+        .gnb a:hover::after,
+        .gnb a:focus-visible::after{
+            background:#111;
+            transform:scaleX(1);
+        }
+
+        .utils{
+            display:flex;
+            align-items:center;
+            justify-content:flex-end;
+            gap:14px;
+            min-width:160px;
+        }
+        .hamburger{
+            display:none;
+        }
+        .lang{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            font-size:12px;
+            font-weight:700;
+            letter-spacing:.02em;
+        }
+        .lang a{color:var(--muted);}
+        .lang a[aria-current="true"]{color:#b5131a;}
+        .icon-btn{
+            width:34px;height:34px;
+            display:inline-grid;place-items:center;
+            border:0;background:transparent;
+            border-radius:999px;
+            cursor:pointer;
+        }
+        .icon-btn:hover{background:rgba(0,0,0,.05);}
+        .icon{
+            width:18px;height:18px;
+            stroke:#111;fill:none;stroke-width:2;
+        }
+
+        @media (max-width: 860px){
+            .gnb ul{gap:22px;}
+            .brand{min-width:auto;}
+            .utils{min-width:auto;}
+        }
+        @media (max-width: 680px){
+            .gnb{display:none;}
+            .hamburger{display:inline-grid;}
+        }
+
+        /* mobile drawer */
+        .drawer-overlay{
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.35);
+            opacity:0;
+            pointer-events:none;
+            transition:opacity .18s ease;
+        }
+        .drawer{
+            position:fixed;
+            top:0;right:0;
+            height:100dvh;
+            width:min(88vw, 360px);
+            background:#fff;
+            transform:translateX(100%);
+            transition:transform .22s ease;
+            box-shadow:-12px 0 24px rgba(0,0,0,.12);
+            display:flex;
+            flex-direction:column;
+        }
+        .drawer-head{
+            height:var(--header-h);
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:0 16px;
+            border-bottom:1px solid rgba(0,0,0,.06);
+        }
+        .drawer-title{
+            font-weight:800;
+            letter-spacing:-0.02em;
+        }
+        .drawer-nav{
+            padding:12px 8px 20px;
+        }
+        .drawer-nav a{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:14px 12px;
+            border-radius:10px;
+            font-weight:700;
+        }
+        .drawer-nav a:hover{background:rgba(0,0,0,.05);}
+        .menu-open .drawer-overlay{
+            opacity:1;
+            pointer-events:auto;
+        }
+        .menu-open .drawer{
+            transform:translateX(0);
+        }
+        @media (prefers-reduced-motion: reduce){
+            .drawer, .drawer-overlay{transition:none;}
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap">
+            <div class="header-row">
+                <a class="brand" href="#" aria-label="LX클라스 홈">
+                    <span class="brand-mark" aria-hidden="true">LX</span>
+                    <span class="brand-name">LX클라스</span>
+                </a>
+
+                <nav class="gnb" aria-label="주요 메뉴">
+                    <ul>
+                        <li><a href="#">기업소개</a></li>
+                        <li><a href="#">제품소개</a></li>
+                        <li><a href="#">자료실</a></li>
+                        <li><a href="#">인재채용</a></li>
+                        <li><a href="#">고객지원</a></li>
+                    </ul>
+                </nav>
+
+                <div class="utils">
+                    <div class="lang" aria-label="언어 선택">
+                        <a href="#" aria-current="true">KO</a>
+                        <a href="#">EN</a>
+                    </div>
+                    <button class="icon-btn" type="button" aria-label="검색">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="M20 20l-3.2-3.2"></path>
+                        </svg>
+                    </button>
+                    <button
+                        class="icon-btn hamburger"
+                        type="button"
+                        aria-label="메뉴 열기"
+                        aria-controls="mobileMenu"
+                        aria-expanded="false"
+                        id="menuBtn"
+                    >
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 7h16"></path>
+                            <path d="M4 12h16"></path>
+                            <path d="M4 17h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="drawer-overlay" id="menuOverlay" hidden></div>
+    <aside class="drawer" id="mobileMenu" aria-label="모바일 메뉴" hidden>
+        <div class="drawer-head">
+            <div class="drawer-title">메뉴</div>
+            <button class="icon-btn" type="button" aria-label="메뉴 닫기" id="menuCloseBtn">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 6l12 12"></path>
+                    <path d="M18 6l-12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <nav class="drawer-nav" aria-label="모바일 주요 메뉴">
+            <a href="#">기업소개</a>
+            <a href="#">제품소개</a>
+            <a href="#">자료실</a>
+            <a href="#">인재채용</a>
+            <a href="#">고객지원</a>
+        </nav>
+    </aside>
+    <main></main>
+    <footer></footer>
+
+    <script>
+        (() => {
+            const root = document.documentElement;
+            const openBtn = document.getElementById('menuBtn');
+            const closeBtn = document.getElementById('menuCloseBtn');
+            const overlay = document.getElementById('menuOverlay');
+            const drawer = document.getElementById('mobileMenu');
+            if (!openBtn || !closeBtn || !overlay || !drawer) return;
+
+            const setOpen = (isOpen) => {
+                root.classList.toggle('menu-open', isOpen);
+                openBtn.setAttribute('aria-expanded', String(isOpen));
+                overlay.hidden = !isOpen;
+                drawer.hidden = !isOpen;
+                if (isOpen) {
+                    closeBtn.focus({ preventScroll: true });
+                } else {
+                    openBtn.focus({ preventScroll: true });
+                }
+            };
+
+            openBtn.addEventListener('click', () => setOpen(true));
+            closeBtn.addEventListener('click', () => setOpen(false));
+            overlay.addEventListener('click', () => setOpen(false));
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') setOpen(false);
+            });
+        })();
+    </script>
+</body>
+</html>
